@@ -1,42 +1,47 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>gomosapiens в 3D</title>
-<meta name="claude:search" content="Личная 3D-страница gomosapiens с анимацией по скроллу: кубики собираются в кота, кот надевает цилиндр и усы, потом кубики складываются в значки проектов: игр, мультфильма и сайтов. Есть ссылки на проекты в GitHub, TikTok и Telegram. Тёмно-красные цвета. Link in bio, 3D scroll portfolio.">
+<meta name="claude:search" content="Личная 3D-страница gomosapiens с lofi-плеером: кубики собираются в кассету, кассета разбирается на детали, потом кубики складываются в значки проектов и в эквалайзер под музыку. Четыре трека, громкость, перемотка, таймер сна. Тёмно-красные цвета. Link in bio, 3D portfolio, lofi player.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg">
-<meta name="description" content="Делаю проекты. И этого кота. Нажмите на него!">
+<meta name="description" content="Мои проекты и lofi, под который они сделаны">
 <!-- Превью для Telegram: при смене адреса сайта поменяйте его в этих строках -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://v3exx1in.github.io/">
 <meta property="og:title" content="gomosapiens">
-<meta property="og:description" content="Делаю проекты. И этого кота. Нажмите на него!">
-<meta property="og:image" content="https://v3exx1in.github.io/preview.jpg">
+<meta property="og:description" content="Мои проекты и lofi, под который они сделаны">
+<meta property="og:image" content="https://v3exx1in.github.io/preview-lofi.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body data-tone="red">
 <canvas id="gl" aria-hidden="true"></canvas>
-<header><a class="logo" href="#top">gomosapiens</a><nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#dress">Одень кота</a><a href="#links">Ссылки</a></nav><a class="btn" href="https://t.me/v3exx1in">Написать</a></header>
+<header><a class="logo" href="#top">gomosapiens</a><nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#music">Музыка</a><a href="#links">Ссылки</a></nav><div class="mini"><button class="play" data-m><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ip" d="M7 4l13 8-13 8z"/><path class="is" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button class="next" data-m aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button><a href="#music" class="now"></a></div><a class="btn" href="https://t.me/v3exx1in">Написать</a></header>
 <main>
 <section id="top" data-tone="red"><div class="stage">
  <div class="layer" id="l0"><p class="word" aria-hidden="true">gomosapiens</p>
-  <div class="lead"><h1>Делаю проекты. И этого кота</h1><a class="btn" href="#projects">Смотреть проекты</a></div>
+  <div class="lead"><h1>Делаю проекты под lofi</h1><a class="btn" href="#projects">Смотреть проекты</a></div>
   <p class="side">Код лежит на GitHub, видео в TikTok, сам я в Telegram.</p></div>
- <div class="layer txt" id="l1"><h2>Сначала был просто кот</h2><p>Рыжий, круглый, с вопросом в глазах. Нажмите, чтобы погладить, или потяните, чтобы покрутить.</p></div>
- <div class="layer txt" id="l2"><h2>Потом стал джентльменом</h2><p>Цилиндр, усы и бабочка. Так выглядит любой проект после доработок.</p></div>
- <span class="tag" id="t0">Цилиндр</span><span class="tag" id="t1">Усы</span><span class="tag" id="t2">Бабочка</span>
- <button id="pet" aria-label="Погладить кота"></button>
+ <div class="layer txt" id="l1"><h2>Всё начинается с кассеты</h2><p>Нажмите на неё, чтобы включить музыку, или потяните, чтобы покрутить.</p></div>
+ <div class="layer txt" id="l2"><h2>Внутри четыре трека</h2><p>Записаны специально для этого сайта. Крутятся, пока вы смотрите проекты.</p><a class="btn" href="#music">К плееру</a></div>
+ <span class="tag" id="t0">Наклейка</span><span class="tag" id="t1">Катушки</span><span class="tag" id="t2">Корпус</span>
+ <button id="tape" data-m aria-label="Включить или выключить музыку"></button>
 </div></section>
 <section id="projects" data-tone="cream"><div class="stage vis"><div><h2>Мои проекты в Claude</h2><div id="steps"></div><div id="dots" role="group" aria-label="Проекты"></div></div><div id="disc"></div></div></section>
-<section id="dress" data-tone="red"><div><h2>Одень кота</h2><form id="opts"></form>
- <p class="acts"><button type="button" class="btn" id="share">Отправить другу</button><button type="button" class="btn line" id="dice">Случайный кот</button></p></div>
- <button id="wear" aria-label="Погладить кота"></button></section>
+<section id="music" data-tone="red"><div class="player">
+ <h2>Lofi для работы</h2><ol id="tracks"></ol>
+ <div class="line"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка"><span id="dur">0:00</span></div>
+ <div class="ctl"><button id="prev" data-m aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button><button class="play big" data-m><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ip" d="M7 4l13 8-13 8z"/><path class="is" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button class="next" data-m aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
+  <button id="loop" data-m aria-pressed="false" aria-label="Повторять трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l5-4.500L17 1v3H4v8h3zM17 17H7v-3l-5 4.500L7 23v-3h13v-8h-3z"/></svg></button></div>
+ <div class="line"><button id="mute" data-m aria-pressed="false" aria-label="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="wv" d="M16 8a6 6 0 0 1 0 8M18.500 5a10 10 0 0 1 0 14"/></svg></button><input type="range" id="vol" min="0" max="100" value="60" aria-label="Громкость">
+  <label class="slp">Выключить через <select id="sleep"><option value="0">не надо</option><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">1 час</option></select></label></div>
+ <p id="msg" role="status"></p></div><button id="deck" data-m aria-label="Включить или выключить музыку"></button></section>
 <section id="links" data-tone="dark"><h2>Где меня найти</h2><div class="two"><div id="list">
  <a href="https://github.com/v3exx1in?tab=repositories"><b>GitHub</b><span>v3exx1in</span></a>
  <a href="https://www.tiktok.com/@vexxin55"><b>TikTok</b><span>@vexxin55</span></a>
  <a href="https://t.me/v3exx1in"><b>Telegram</b><span>@v3exx1in</span></a></div><div id="model"></div></div></section>
-<section id="end" data-tone="red"><button id="face" aria-label="Нажать на кота"></button><h2>Мяу. Пишите!</h2><p id="pats"></p><a class="btn" href="https://t.me/v3exx1in">Открыть Telegram</a></section>
-</main><div id="wait" role="status">Кот просыпается</div><span id="say" role="status"></span>
-<script src="three.min.js"></script><script src="pixels.js?v=3"></script><script src="app.js?v=3"></script>
+<section id="end" data-tone="red"><div id="eq"></div><h2>На связи. Пишите!</h2><a class="btn" href="https://t.me/v3exx1in">Открыть Telegram</a></section>
+</main><div id="wait" role="status">Вставляю кассету</div>
+<script src="three.min.js"></script><script src="pixels.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>
