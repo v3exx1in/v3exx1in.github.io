@@ -1,11 +1,11 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* Проекты: название, что это, ссылка. Описание и ссылку можно оставить пустыми */
 const PROJECTS=[
- ['Lumen','',''],
- ['Nova Client','',''],
+ ['Lumen','Твой таскбар для Windows','https://github.com/v3exx1in/lumen-desktop'],
+ ['Nova Client','Чит клиент для 26.4, 1.21.11',''],
  ['YouTube Extension','Расширение для YouTube.',''],
  ['Ресурспак','','']];
-const PETS=['Пупуе!','Мрр','Ещё','Левее','Мяу!','Я занят, я кот'];
+const PETS=['Pupue!','Мрр','Еще!','Левее','Мяу!','Пупуе!'];
 $('#steps').innerHTML=PROJECTS.map(m=>`<div><h3>${m[0]}</h3><p>${m[1]}</p>${m[2]?`<a class="btn" href="${m[2]}">Открыть</a>`:'<span class="soon">Скоро расскажу подробнее</span>'}</div>`).join('');
 $('#dots').innerHTML=PROJECTS.map(m=>`<button aria-label="${m[0]}"></button>`).join('');
 const NP=PROJECTS.length;$$('#dots button').forEach((b,i)=>b.onclick=()=>{const e=$('#projects'),r=e.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.5)/NP})});
