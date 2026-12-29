@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PROJECTS=[
  ['Lumen','Твой таскбар для Windows','https://github.com/v3exx1in/lumen-desktop'],
  ['Nova Client','Чит клиент для 26.4, 1.21.11',''],
- ['YouTube Extension','Расширение для YouTube.',''],
- ['Ресурспак','','']];
+ ['YouTube Extension','Расширение для кастомизации YouTube.',''],
+ ['Ресурспак','Ресурс пак для 1.21.11','']];
 const PETS=['Pupue!','Мрр','Еще!','Левее','Мяу!','Пупуе!'];
 $('#steps').innerHTML=PROJECTS.map(m=>`<div><h3>${m[0]}</h3><p>${m[1]}</p>${m[2]?`<a class="btn" href="${m[2]}">Открыть</a>`:'<span class="soon">Скоро расскажу подробнее</span>'}</div>`).join('');
 $('#dots').innerHTML=PROJECTS.map(m=>`<button aria-label="${m[0]}"></button>`).join('');
