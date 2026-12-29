@@ -64,3 +64,6 @@ header nav{display:none}
 #steps p:empty{display:none}
 @media(max-width:820px){.corner{gap:8px}.corner .btn{width:44px;height:44px;min-height:0;padding:0;justify-content:center;flex:none}.corner .btn span{display:none}.corner .btn svg{display:block}.logo{font-size:17px}header{gap:8px}}
 @media(max-width:374px){.logo{font-size:14px}.glass button{width:38px}}
+#skip[hidden]{display:none}#now{font-size:15px;font-weight:600;white-space:nowrap;padding:0 16px 0 4px}
+@media(max-width:820px){#panel{flex-wrap:wrap;justify-content:center;width:118px;border-radius:26px;padding:2px 4px 7px}#panel button{height:40px}#now{font-size:12px;line-height:16px;padding:0}}
+body:not([data-tone=cream]) .glass{background:linear-gradient(160deg,#ffffff38,#ffffff0d 45%,#ffffff1f),#5c061080;text-shadow:0 1px 3px #2e040acc}body:not([data-tone=cream]) .glass svg{filter:drop-shadow(0 1px 2px #2e040acc)}

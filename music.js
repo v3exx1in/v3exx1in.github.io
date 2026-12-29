@@ -1,19 +1,20 @@
-/* Фоновая музыка: треки идут по кругу. Свой трек: положите mp3 в папку music и допишите сюда */
+/* Фоновая музыка: [файл, название]. Можно дописать ещё треки, тогда появится кнопка пропуска */
 (()=>{
-const LIST=['music/plenka.mp3','music/tramvai.mp3','music/dozhd.mp3','music/commit.mp3'];
+const LIST=[['music/webinar-02.m4a','Webinar™ - 02 波']];
 const $=s=>document.querySelector(s),b=$('#lofi'),vb=$('#volb'),pop=$('#volp'),r=$('#vol'),a=new Audio;a.preload='none';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let i=0,errs=0,ctx,g,v=get('lofivol')===null?.6:Math.min(1,Math.max(0,+get('lofivol')||0));a.src=LIST[0];
+let i=0,errs=0,ctx,g,v=get('vol2')==null?.7:Math.min(1,Math.max(0,+get('vol2')||0));
 /* громкость через Web Audio: на iPhone обычная громкость из кода не меняется */
-const lvl=()=>(v/.6)**2;
-const wire=()=>{if(ctx){ctx.resume();return}try{ctx=new(window.AudioContext||window.webkitAudioContext)();g=ctx.createGain();g.gain.value=lvl();const c=ctx.createDynamicsCompressor();c.threshold.value=-6;c.ratio.value=12;ctx.createMediaElementSource(a).connect(g).connect(c).connect(ctx.destination);ctx.resume()}catch(e){a.volume=v}};
+const lvl=()=>v*v;
+const wire=()=>{if(ctx){ctx.resume();return}try{ctx=new(window.AudioContext||window.webkitAudioContext)();g=ctx.createGain();g.gain.value=lvl();ctx.createMediaElementSource(a).connect(g).connect(ctx.destination);ctx.resume()}catch(e){a.volume=v}};
 const paint=()=>{b.classList.toggle('on',!a.paused);b.setAttribute('aria-pressed',!a.paused)};
-const play=()=>{wire();return a.play().catch(()=>{})},next=()=>{i=(i+1)%LIST.length;a.src=LIST[i];play()};
+const play=()=>{wire();return a.play().catch(()=>{})},load=()=>{a.src=LIST[i][0];$('#now').textContent=LIST[i][1];if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:LIST[i][1]})},next=()=>{i=(i+1)%LIST.length;load();play()};
+load();a.loop=LIST.length<2;$('#skip').hidden=LIST.length<2;
 const vol=x=>{v=x;r.value=v*100;r.style.setProperty('--p',v*100+'%');vb.classList.toggle('mute',!v);if(g)g.gain.setTargetAtTime(lvl(),ctx.currentTime,.03);else a.volume=v};
 a.onplay=a.onpause=paint;a.onplaying=()=>errs=0;a.onended=next;a.onerror=()=>{if(++errs<LIST.length)next();else paint()};
 b.onclick=()=>{if(a.paused){set('lofi','on');play()}else{set('lofi','off');a.pause()}};
 $('#skip').onclick=()=>{set('lofi','on');next()};
-r.oninput=()=>{vol(r.value/100);set('lofivol',v)};vol(v);
+r.oninput=()=>{vol(r.value/100);set('vol2',v)};vol(v);
 const open=o=>{pop.hidden=!o;vb.setAttribute('aria-expanded',o);if(o)lens(pop)};
 vb.onclick=()=>open(pop.hidden);
 addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!vb.contains(e.target))open(false)});
