@@ -14,10 +14,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head><body data-tone="red">
 <canvas id="gl" aria-hidden="true"></canvas>
-<header><a class="logo" href="#top">gomosapiens</a><nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#dress">Одень кота</a><a href="#links">Ссылки</a></nav><div class="corner"><a class="btn" href="https://t.me/v3exx1in">Написать</a><button id="lofi" aria-pressed="false" aria-label="Музыка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13.500a3.300 3.300 0 1 1-2-3V6.400L11 7.700v9.800a3.300 3.300 0 1 1-2-3z"/><path class="off" d="M3 3l18 18"/></svg></button></div></header>
+<header><a class="logo" href="#top">gomosapiens</a><nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#dress">Одень кота</a><a href="#links">Ссылки</a></nav><div class="corner"><a class="btn" href="https://t.me/v3exx1in" aria-label="Написать"><span>Написать</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.500L22 3l-4 18-6.500-5L8 20v-6l9-7-11 6z"/></svg></a>
+ <div class="glass" id="panel" role="group" aria-label="Музыка"><button id="lofi" aria-pressed="false" aria-label="Музыка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l11-2v13.500a3.300 3.300 0 1 1-2-3V6.400L11 7.700v9.800a3.300 3.300 0 1 1-2-3z"/><path class="off" d="M3 3l18 18"/></svg></button><button id="skip" aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500v15a1 1 0 0 0 1.600.8l9.400-7.500v6.200a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v6.200L6.600 3.700A1 1 0 0 0 5 4.500z"/></svg></button><button id="volb" aria-label="Громкость" aria-expanded="false" aria-controls="volp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500v5a1 1 0 0 0 1 1h3l4.300 3.900a1 1 0 0 0 1.700-.7V5.300a1 1 0 0 0-1.700-.7L7 8.500H4a1 1 0 0 0-1 1z"/><path class="wv" d="M16 9a4.500 4.500 0 0 1 0 6M18.700 6.300a8.500 8.500 0 0 1 0 11.400"/></svg></button></div>
+ <div class="glass" id="volp" hidden><input type="range" id="vol" min="0" max="100" aria-label="Громкость"></div></div></header>
 <main>
 <section id="top" data-tone="red"><div class="stage">
  <div class="layer" id="l0"><p class="word" aria-hidden="true">gomosapiens</p>
@@ -28,7 +30,7 @@
  <span class="tag" id="t0">Цилиндр</span><span class="tag" id="t1">Усы</span><span class="tag" id="t2">Бабочка</span>
  <button id="pet" aria-label="Погладить кота"></button>
 </div></section>
-<section id="projects" data-tone="cream"><div class="stage vis"><div><h2>Мои проекты в Claude</h2><div id="steps"></div><div id="dots" role="group" aria-label="Проекты"></div></div><div id="disc"></div></div></section>
+<section id="projects" data-tone="cream"><div class="stage vis"><div><h2>Мои проекты</h2><div id="steps"></div><div id="dots" role="group" aria-label="Проекты"></div></div><div id="disc"></div></div></section>
 <section id="dress" data-tone="red"><div><h2>Одень кота</h2><form id="opts"></form>
  <p class="acts"><button type="button" class="btn" id="share">Отправить другу</button><button type="button" class="btn line" id="dice">Случайный кот</button></p></div>
  <button id="wear" aria-label="Погладить кота"></button></section>
@@ -38,5 +40,5 @@
  <a href="https://t.me/v3exx1in"><b>Telegram</b><span>@v3exx1in</span></a></div><div id="model"></div></div></section>
 <section id="end" data-tone="red"><button id="face" aria-label="Нажать на кота"></button><h2>Мяу. Пишите!</h2><p id="pats"></p><a class="btn" href="https://t.me/v3exx1in">Открыть Telegram</a></section>
 </main><div id="wait" role="status">Кот просыпается</div><span id="say" role="status"></span>
-<script src="three.min.js"></script><script src="pixels.js?v=5"></script><script src="app.js?v=5"></script>
-<script src="music.js?v=5"></script></body></html>
+<script src="three.min.js"></script><script src="pixels.js?v=6"></script><script src="app.js?v=6"></script>
+<script src="music.js?v=6"></script></body></html>
